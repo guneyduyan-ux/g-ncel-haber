@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:transparent;
+  font-family:Arial Black, sans-serif;
+}
+
+#ticker {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  background:rgba(0,0,20,0.8);
+  color:white;
+  font-size:34px;
+  white-space:nowrap;
+  padding-left:100%;
+  animation: scroll 22s linear infinite;
+  text-shadow:0 0 10px #000;
+}
+
+@keyframes scroll{
+  0%{transform:translateX(100%);}
+  100%{transform:translateX(-100%);}
+}
+</style>
+</head>
+<body>
+
+<div id="ticker">Yükleniyor…</div>
+
+<script>
+// NTV-style news ticker source
+fetch("https://newsapi.org/v2/top-headlines?country=tr&pageSize=10&apiKey=YOUR_NEWSAPI_KEY")
+.then(r=>r.json())
+.then(data =>{
+  let headlines = data.articles.map(a => a.title).join("  ⚡  ");
+  document.getElementById("ticker").innerText = "📰 SON DAKİKA • " + headlines;
+})
+.catch(e =>{
+  document.getElementById("ticker").innerText = "⚠ Haberler yüklenemedi…";
+});
+</script>
+
+</body>
+</html>
